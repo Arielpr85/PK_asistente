@@ -1,0 +1,553 @@
+{
+  "gameInfo": {
+    "game": "NL5",
+    "stakes": "0.02/0.05",
+    "tableType": "9max",
+    "style": "TAG explotativo",
+    "description": "Rangos preflop explotativos para NL5 online, hasta 4bet."
+  },
+
+  "legend": {
+    "openRaise": "Open raise estándar (first in)",
+    "openLimp": "Limp sin acción previa",
+    "overLimp": "Limp después de uno o más limpers",
+    "isoRaise": "Raise para aislar limpers",
+    "call": "Call / cold call",
+    "threeBet": "3bet",
+    "fourBet": "4bet (por valor o shove)"
+  },
+
+  "positions": {
+    "UTG": {
+      "firstIn": {
+        "openRaise": [
+          "AA","KK","QQ","JJ","TT","99",
+          "AKs","AQs","AJs","KQs",
+          "AKo","AQo"
+        ],
+        "openLimp": []
+      },
+      "overLimp": {
+        "overLimp": [],
+        "isoRaise": [
+          "AA","KK","QQ","JJ","TT","99",
+          "AKs","AQs","KQs","AKo"
+        ]
+      },
+      "vsOpen": {
+        "vsMP": {
+          "call": ["QQ","JJ","TT","AQs"],
+          "threeBet": ["AA","KK","AKs","AKo"]
+        },
+        "vsHJ": { "call": [], "threeBet": [] },
+        "vsCO": { "call": [], "threeBet": [] },
+        "vsBTN": { "call": [], "threeBet": [] },
+        "vsSB": { "call": [], "threeBet": [] },
+        "vsBB": { "call": [], "threeBet": [] }
+      },
+      "vs3bet": {
+        "vsMP": {
+          "call": ["QQ","JJ","AKs"],
+          "fourBet": ["AA","KK"]
+        },
+        "vsHJ": { "call": [], "fourBet": [] },
+        "vsCO": { "call": [], "fourBet": [] },
+        "vsBTN": { "call": [], "fourBet": [] },
+        "vsSB": { "call": [], "fourBet": [] },
+        "vsBB": { "call": [], "fourBet": [] }
+      }
+    },
+
+    "UTG1": {
+      "firstIn": {
+        "openRaise": [
+          "AA","KK","QQ","JJ","TT","99","88",
+          "AKs","AQs","AJs","KQs",
+          "AKo","AQo","AJo","KQo"
+        ],
+        "openLimp": []
+      },
+      "overLimp": {
+        "overLimp": [],
+        "isoRaise": [
+          "AA","KK","QQ","JJ","TT","99",
+          "AKs","AQs","KQs","AKo"
+        ]
+      },
+      "vsOpen": {
+        "vsUTG": {
+          "call": ["QQ","JJ","TT","AQs"],
+          "threeBet": ["AA","KK","AKs","AKo"]
+        },
+        "vsHJ": { "call": [], "threeBet": [] },
+        "vsCO": { "call": [], "threeBet": [] },
+        "vsBTN": { "call": [], "threeBet": [] },
+        "vsSB": { "call": [], "threeBet": [] },
+        "vsBB": { "call": [], "threeBet": [] }
+      },
+      "vs3bet": {
+        "vsUTG": {
+          "call": ["QQ","JJ","AKs"],
+          "fourBet": ["AA","KK"]
+        },
+        "vsHJ": { "call": [], "fourBet": [] },
+        "vsCO": { "call": [], "fourBet": [] },
+        "vsBTN": { "call": [], "fourBet": [] },
+        "vsSB": { "call": [], "fourBet": [] },
+        "vsBB": { "call": [], "fourBet": [] }
+      }
+    },
+
+    "MP": {
+      "firstIn": {
+        "openRaise": [
+          "AA","KK","QQ","JJ","TT","99","88",
+          "AKs","AQs","AJs","ATs","KQs","KJs","QJs",
+          "AKo","AQo","AJo","KQo"
+        ],
+        "openLimp": []
+      },
+      "overLimp": {
+        "overLimp": [],
+        "isoRaise": [
+          "AA","KK","QQ","JJ","TT","99",
+          "AKs","AQs","AJs","KQs","AKo"
+        ]
+      },
+      "vsOpen": {
+        "vsUTG": {
+          "call": ["JJ","TT","99","AQs","AJs"],
+          "threeBet": ["AA","KK","QQ","AKs","AKo"]
+        },
+        "vsUTG1": {
+          "call": ["JJ","TT","99","AQs","AJs"],
+          "threeBet": ["AA","KK","QQ","AKs","AKo"]
+        },
+        "vsHJ": {
+          "call": ["99","88","AJs","KQs"],
+          "threeBet": ["AA","KK","QQ","JJ","AKs","AKo"]
+        },
+        "vsCO": { "call": [], "threeBet": [] },
+        "vsBTN": { "call": [], "threeBet": [] },
+        "vsSB":  { "call": [], "threeBet": [] },
+        "vsBB":  { "call": [], "threeBet": [] }
+      },
+      "vs3bet": {
+        "vsUTG": {
+          "call": ["QQ","JJ","AKs","AQs"],
+          "fourBet": ["AA","KK"]
+        },
+        "vsUTG1": {
+          "call": ["QQ","JJ","AKs","AQs"],
+          "fourBet": ["AA","KK"]
+        },
+        "vsHJ": {
+          "call": ["JJ","TT","AKs"],
+          "fourBet": ["AA","KK","QQ"]
+        },
+        "vsCO":  { "call": [], "fourBet": [] },
+        "vsBTN": { "call": [], "fourBet": [] },
+        "vsSB":  { "call": [], "fourBet": [] },
+        "vsBB":  { "call": [], "fourBet": [] }
+      }
+    },
+
+    "HJ": {
+      "firstIn": {
+        "openRaise": [
+          "AA","KK","QQ","JJ","TT","99","88","77",
+          "AKs","AQs","AJs","ATs","KQs","KJs","QJs","JTs",
+          "AKo","AQo","AJo","KQo"
+        ],
+        "openLimp": []
+      },
+      "overLimp": {
+        "overLimp": [],
+        "isoRaise": [
+          "AA","KK","QQ","JJ","TT","99","88",
+          "AKs","AQs","AJs","KQs","AKo"
+        ]
+      },
+      "vsOpen": {
+        "vsUTG": {
+          "call": ["JJ","TT","99","AQs","AJs","KQs"],
+          "threeBet": ["AA","KK","QQ","AKs","AKo"]
+        },
+        "vsUTG1": {
+          "call": ["JJ","TT","99","AQs","AJs","KQs"],
+          "threeBet": ["AA","KK","QQ","AKs","AKo"]
+        },
+        "vsMP": {
+          "call": ["TT","99","88","AQs","AJs","KQs"],
+          "threeBet": ["AA","KK","QQ","JJ","AKs","AKo"]
+        },
+        "vsCO": {
+          "call": ["99","88","77","AJs","ATs","KQs","KJs","QJs","JTs"],
+          "threeBet": ["AA","KK","QQ","JJ","TT","AKs","AQs","AKo"]
+        },
+        "vsBTN": { "call": [], "threeBet": [] },
+        "vsSB":  { "call": [], "threeBet": [] },
+        "vsBB":  { "call": [], "threeBet": [] }
+      },
+      "vs3bet": {
+        "vsUTG": {
+          "call": ["QQ","JJ","AKs","AQs"],
+          "fourBet": ["AA","KK"]
+        },
+        "vsMP": {
+          "call": ["QQ","JJ","TT","AKs"],
+          "fourBet": ["AA","KK"]
+        },
+        "vsCO": {
+          "call": ["JJ","TT","AKs","AQs"],
+          "fourBet": ["AA","KK","QQ"]
+        },
+        "vsBTN": { "call": [], "fourBet": [] },
+        "vsSB":  { "call": [], "fourBet": [] },
+        "vsBB":  { "call": [], "fourBet": [] }
+      }
+    },
+
+    "CO": {
+      "firstIn": {
+        "openRaise": [
+          "AA","KK","QQ","JJ","TT","99","88","77","66","55",
+          "AKs","AQs","AJs","ATs","A9s","A8s",
+          "KQs","KJs","KTs",
+          "QJs","QTs",
+          "JTs","T9s","98s",
+          "AKo","AQo","AJo","ATo",
+          "KQo","KJo","QJo"
+        ],
+        "openLimp": []
+      },
+      "overLimp": {
+        "overLimp": [],
+        "isoRaise": [
+          "AA","KK","QQ","JJ","TT","99","88",
+          "AKs","AQs","AJs","KQs","KJs","AKo","AQo"
+        ]
+      },
+      "vsOpen": {
+        "vsUTG": {
+          "call": ["JJ","TT","99","AQs","AJs","KQs"],
+          "threeBet": ["AA","KK","QQ","AKs","AKo"]
+        },
+        "vsUTG1": {
+          "call": ["JJ","TT","99","AQs","AJs","KQs"],
+          "threeBet": ["AA","KK","QQ","AKs","AKo"]
+        },
+        "vsMP": {
+          "call": ["TT","99","88","AQs","AJs","KQs","KJs"],
+          "threeBet": ["AA","KK","QQ","JJ","AKs","AKo"]
+        },
+        "vsHJ": {
+          "call": ["99","88","77","AJs","ATs","KQs","KJs","QJs","JTs","T9s"],
+          "threeBet": ["AA","KK","QQ","JJ","TT","AKs","AQs","AKo"]
+        },
+        "vsBTN": {
+          "call": ["99","88","AJs","ATs","KQs","KJs","QJs","JTs","T9s"],
+          "threeBet": ["AA","KK","QQ","JJ","TT","AKs","AQs","AKo"]
+        },
+        "vsSB": { "call": [], "threeBet": [] },
+        "vsBB": { "call": [], "threeBet": [] }
+      },
+      "vs3bet": {
+        "vsUTG": {
+          "call": ["QQ","JJ","AKs","AQs"],
+          "fourBet": ["AA","KK"]
+        },
+        "vsMP": {
+          "call": ["QQ","JJ","TT","AKs"],
+          "fourBet": ["AA","KK"]
+        },
+        "vsHJ": {
+          "call": ["JJ","TT","99","AKs","AQs"],
+          "fourBet": ["AA","KK","QQ"]
+        },
+        "vsBTN": {
+          "call": ["JJ","TT","AKs","AQs"],
+          "fourBet": ["AA","KK","QQ"]
+        },
+        "vsSB": { "call": [], "fourBet": [] },
+        "vsBB": { "call": [], "fourBet": [] }
+      }
+    },
+
+    "BTN": {
+      "firstIn": {
+        "openRaise": [
+          "AA","KK","QQ","JJ","TT","99","88","77","66","55","44","33","22",
+          "AKs","AQs","AJs","ATs","A9s","A8s","A7s","A6s","A5s","A4s","A3s","A2s",
+          "KQs","KJs","KTs","K9s","K8s","K7s","K6s","K5s",
+          "QJs","QTs","Q9s","Q8s","Q7s",
+          "JTs","J9s","J8s","J7s",
+          "T9s","T8s","T7s",
+          "98s","97s","96s",
+          "87s","86s","76s","65s",
+          "AKo","AQo","AJo","ATo","A9o",
+          "KQo","KJo","KTo",
+          "QJo","QTo",
+          "JTo","T9o","98o"
+        ],
+        "openLimp": []
+      },
+      "overLimp": {
+        "overLimp": [
+          "55","44","33","22",
+          "A9s","A8s","A7s","A6s","A5s","A4s","A3s","A2s",
+          "K9s","K8s","K7s","Q9s","Q8s","J9s","T9s","98s","87s","76s","65s"
+        ],
+        "isoRaise": [
+          "AA","KK","QQ","JJ","TT","99","88","77","66",
+          "AKs","AQs","AJs","ATs",
+          "AKo","AQo","AJo",
+          "KQs","KJs","QJs","JTs"
+        ]
+      },
+      "vsOpen": {
+        "vsUTG": {
+          "call": ["QQ","JJ","TT","AQs","AJs","KQs"],
+          "threeBet": ["AA","KK","AKs","AKo"]
+        },
+        "vsUTG1": {
+          "call": ["QQ","JJ","TT","AQs","AJs","KQs"],
+          "threeBet": ["AA","KK","AKs","AKo"]
+        },
+        "vsMP": {
+          "call": ["JJ","TT","99","AQs","AJs","KQs","KJs"],
+          "threeBet": ["AA","KK","QQ","AKs","AKo"]
+        },
+        "vsHJ": {
+          "call": ["TT","99","88","AQs","AJs","ATs","KQs","KJs","QJs","JTs","T9s"],
+          "threeBet": ["AA","KK","QQ","JJ","AKs","AQs","AKo"]
+        },
+        "vsCO": {
+          "call": [
+            "99","88","77",
+            "AQs","AJs","ATs",
+            "KQs","KJs","QJs","JTs","T9s","98s"
+          ],
+          "threeBet": [
+            "AA","KK","QQ","JJ","TT",
+            "AKs","AQs","AKo","AJo",
+            "KQo"
+          ]
+        },
+        "vsSB": {
+          "call": ["99","88","AJs","ATs","KQs","KJs","QJs","JTs","T9s"],
+          "threeBet": ["AA","KK","QQ","JJ","TT","AKs","AQs","AKo","AJo"]
+        },
+        "vsBB": { "call": [], "threeBet": [] }
+      },
+      "vs3bet": {
+        "vsUTG": {
+          "call": ["QQ","JJ","AKs","AQs"],
+          "fourBet": ["AA","KK"]
+        },
+        "vsMP": {
+          "call": ["QQ","JJ","TT","AKs","AQs"],
+          "fourBet": ["AA","KK"]
+        },
+        "vsHJ": {
+          "call": ["JJ","TT","99","AKs","AQs"],
+          "fourBet": ["AA","KK","QQ"]
+        },
+        "vsCO": {
+          "call": ["JJ","TT","AKs","AQs","AJs"],
+          "fourBet": ["AA","KK","QQ"]
+        },
+        "vsSB": {
+          "call": ["QQ","JJ","TT","AKs","AQs"],
+          "fourBet": ["AA","KK","QQ"]
+        },
+        "vsBB": {
+          "call": ["QQ","JJ","TT","AKs","AQs"],
+          "fourBet": ["AA","KK","QQ"]
+        }
+      }
+    },
+
+    "SB": {
+      "firstIn": {
+        "openRaise": [
+          "AA","KK","QQ","JJ","TT","99","88","77","66","55",
+          "AKs","AQs","AJs","ATs","A9s","A8s","A7s","A6s","A5s",
+          "KQs","KJs","KTs","K9s",
+          "QJs","QTs","Q9s",
+          "JTs","J9s",
+          "T9s","98s","87s","76s","65s",
+          "AKo","AQo","AJo","ATo",
+          "KQo","KJo",
+          "QJo","JTo"
+        ],
+        "openLimp": [
+          "44","33","22",
+          "A7s","A6s","A5s","A4s","A3s","A2s",
+          "K9s","K8s","Q9s","J9s","T9s","98s","87s","76s","65s"
+        ]
+      },
+      "overLimp": {
+        "overLimp": [
+          "66","55","44","33","22",
+          "A9s","A8s","A7s","A6s","A5s","A4s","A3s","A2s",
+          "KQs","KJs","KTs","K9s",
+          "QJs","QTs","JTs","T9s","98s","87s","76s","65s"
+        ],
+        "isoRaise": [
+          "AA","KK","QQ","JJ","TT","99","88","77",
+          "AKs","AQs","AJs","ATs",
+          "AKo","AQo","AJo",
+          "KQs","KJs","QJs","JTs"
+        ]
+      },
+      "vsOpen": {
+        "vsUTG": {
+          "call": ["QQ","JJ","TT","AQs","AJs","KQs"],
+          "threeBet": ["AA","KK","AKs","AKo"]
+        },
+        "vsUTG1": {
+          "call": ["QQ","JJ","TT","AQs","AJs","KQs"],
+          "threeBet": ["AA","KK","AKs","AKo"]
+        },
+        "vsMP": {
+          "call": ["JJ","TT","99","AQs","AJs","KQs","KJs"],
+          "threeBet": ["AA","KK","QQ","AKs","AKo"]
+        },
+        "vsHJ": {
+          "call": ["TT","99","88","AQs","AJs","ATs","KQs","KJs","QJs","JTs"],
+          "threeBet": ["AA","KK","QQ","JJ","AKs","AQs","AKo"]
+        },
+        "vsCO": {
+          "call": ["99","88","77","AJs","ATs","KQs","KJs","QJs","JTs","T9s"],
+          "threeBet": ["AA","KK","QQ","JJ","TT","AKs","AQs","AKo"]
+        },
+        "vsBTN": {
+          "call": ["99","88","77","AJs","ATs","KQs","KJs","QJs","JTs","T9s","98s"],
+          "threeBet": ["AA","KK","QQ","JJ","TT","AKs","AQs","AKo","AJo"]
+        },
+        "vsBB": { "call": [], "threeBet": [] }
+      },
+      "vs3bet": {
+        "vsUTG": {
+          "call": ["QQ","JJ","AKs","AQs"],
+          "fourBet": ["AA","KK"]
+        },
+        "vsMP": {
+          "call": ["QQ","JJ","TT","AKs"],
+          "fourBet": ["AA","KK"]
+        },
+        "vsHJ": {
+          "call": ["JJ","TT","AKs","AQs"],
+          "fourBet": ["AA","KK","QQ"]
+        },
+        "vsCO": {
+          "call": ["JJ","TT","99","AKs","AQs"],
+          "fourBet": ["AA","KK","QQ"]
+        },
+        "vsBTN": {
+          "call": ["QQ","JJ","TT","AKs","AQs"],
+          "fourBet": ["AA","KK","QQ"]
+        },
+        "vsBB": {
+          "call": ["QQ","JJ","TT","AKs","AQs"],
+          "fourBet": ["AA","KK","QQ"]
+        }
+      }
+    },
+
+    "BB": {
+      "firstIn": {
+        "openRaise": [
+          "AA","KK","QQ","JJ","TT","99","88","77","66","55",
+          "AKs","AQs","AJs","ATs","A9s","A8s",
+          "KQs","KJs","KTs",
+          "QJs","QTs",
+          "JTs","T9s","98s","87s","76s","65s",
+          "AKo","AQo","AJo","ATo",
+          "KQo","KJo",
+          "QJo","JTo"
+        ],
+        "openLimp": []
+      },
+      "overLimp": {
+        "overLimp": [
+          "66","55","44","33","22",
+          "A9s","A8s","A7s","A6s","A5s","A4s","A3s","A2s",
+          "KQs","KJs","QJs","JTs","T9s","98s","87s","76s","65s"
+        ],
+        "isoRaise": [
+          "AA","KK","QQ","JJ","TT","99","88","77",
+          "AKs","AQs","AJs","ATs",
+          "AKo","AQo","AJo",
+          "KQs","KJs","QJs","JTs"
+        ]
+      },
+      "vsOpen": {
+        "vsUTG": {
+          "call": ["JJ","TT","99","AQs","AJs","KQs"],
+          "threeBet": ["AA","KK","QQ","AKs","AKo"]
+        },
+        "vsUTG1": {
+          "call": ["JJ","TT","99","AQs","AJs","KQs"],
+          "threeBet": ["AA","KK","QQ","AKs","AKo"]
+        },
+        "vsMP": {
+          "call": ["TT","99","88","AQs","AJs","KQs","KJs"],
+          "threeBet": ["AA","KK","QQ","JJ","AKs","AKo"]
+        },
+        "vsHJ": {
+          "call": ["99","88","77","AQs","AJs","ATs","KQs","KJs","QJs","JTs","T9s"],
+          "threeBet": ["AA","KK","QQ","JJ","TT","AKs","AQs","AKo"]
+        },
+        "vsCO": {
+          "call": [
+            "99","88","77","66",
+            "AQs","AJs","ATs",
+            "KQs","KJs","QJs","JTs","T9s","98s"
+          ],
+          "threeBet": [
+            "AA","KK","QQ","JJ","TT",
+            "AKs","AQs","AKo","AJo",
+            "KQo","QJo"
+          ]
+        },
+        "vsBTN": {
+          "call": [
+            "99","88","77","66",
+            "AQs","AJs","ATs","A9s",
+            "KQs","KJs","KTs",
+            "QJs","QTs",
+            "JTs","T9s","98s","87s"
+          ],
+          "threeBet": [
+            "AA","KK","QQ","JJ","TT",
+            "AKs","AQs","AKo","AJo","KQo","QJo","JTo","Q8o"
+          ]
+        },
+        "vsSB": {
+          "call": [
+            "99","88","77","66",
+            "AQs","AJs","ATs",
+            "KQs","KJs","QJs","JTs","T9s","98s"
+          ],
+          "threeBet": [
+            "AA","KK","QQ","JJ","TT",
+            "AKs","AQs","AKo","AJo","KQo"
+          ]
+        }
+      },
+      "vs3bet": {
+        "vsUTG":  { "call": ["QQ","JJ","AKs","AQs"], "fourBet": ["AA","KK"] },
+        "vsMP":   { "call": ["QQ","JJ","TT","AKs"],   "fourBet": ["AA","KK"] },
+        "vsHJ":   { "call": ["JJ","TT","AKs","AQs"],  "fourBet": ["AA","KK","QQ"] },
+        "vsCO":   { "call": ["JJ","TT","99","AKs"],   "fourBet": ["AA","KK","QQ"] },
+        "vsBTN":  { "call": ["QQ","JJ","TT","AKs"],   "fourBet": ["AA","KK","QQ"] },
+        "vsSB":   { "call": ["QQ","JJ","TT","AKs"],   "fourBet": ["AA","KK","QQ"] }
+      }
+    }
+  }
+}
+
+
+

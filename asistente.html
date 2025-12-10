@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Asistente Preflop NL5 - 9MAX</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-main: #030712;
+      --bg-panel: #0b1020;
+      --bg-panel-soft: #111827;
+      --border-soft: #1f2937;
+      --accent: #3b82f6;
+      --accent-soft: #60a5fa;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    .app-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3rem;
+    }
+
+    .app-title {
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 1.2rem;
+      color: var(--accent-soft);
+    }
+
+    .app-subtitle {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .app-chip {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    .card-glass {
+      background: radial-gradient(circle at top left, #111827 0, #020617 70%);
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .card-glass-soft {
+      background: var(--bg-panel-soft);
+      border-radius: 1rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .form-select,
+    .form-control {
+      background-color: #020617;
+      border-color: #1f2937;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    .form-select:focus,
+    .form-control:focus {
+      background-color: #020617;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5);
+      color: var(--text-main);
+    }
+
+    .hand-type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.15rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #020617;
+      transition: all 0.12s ease-out;
+    }
+
+    .hand-type-pill input {
+      accent-color: var(--accent);
+    }
+
+    .hand-type-pill.active {
+      border-color: var(--accent-soft);
+      background: radial-gradient(circle at top, #1d253a 0, #020617 70%);
+      color: var(--text-main);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-main {
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      border: none;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      padding-block: 0.75rem;
+      border-radius: 999px;
+      box-shadow: 0 12px 25px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-main:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.5);
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .result-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Badges de acción */
+    #mainActionBadge {
+      font-size: 1.05rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid transparent;
+    }
+
+    .badge-fold {
+      background: #b91c1c;
+      border-color: #fca5a5;
+      color: #fee2e2;
+    }
+
+    .badge-call {
+      background: #fbbf24;
+      border-color: #fed7aa;
+      color: #1f2937;
+    }
+
+    .badge-raise {
+      background: #16a34a;
+      border-color: #bbf7d0;
+      color: #022c22;
+    }
+
+    .badge-check {
+      background: #0ea5e9;
+      border-color: #7dd3fc;
+      color: #0f172a;
+    }
+
+    .result-explanation {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .helper-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        padding-inline: 0.9rem;
+      }
+
+      .app-subtitle {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Encabezado -->
+     
+    <header class="mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="app-title">Asistente preflop</span>
+        <span class="app-chip">NL5 · Mesa 9MAX · TAG explotativo</span>
+      </div>
+      <h1 class="app-subtitle text-white mb-1">Asistente Preflop NL5 - 9MAX</h1> 
+      <p class="helper-text mb-0">
+        Elegí posición, escenario y tu mano. El asistente consulta el JSON de rangos y sugiere
+        la acción estándar (OR, call, 3bet, 4bet o fold).
+      </p>
+    </header>
+
+<a href="editor.html" 
+   class="btn px-4 py-2 mb-3"
+   style="background: linear-gradient(90deg,#4e54c8,#8f94fb); border:none; color:white; border-radius:40px;">
+   ✏️ Editor de Rangos 
+</a>
+
+    <!-- Panel principal -->
+    <div class="card-glass p-4 mb-4">
+      <div class="row g-3 align-items-end">
+        <!-- Posición -->
+        <div class="col-md-3">
+          <label for="heroPosition">Tu posición (Hero)</label>
+          <select id="heroPosition" class="form-select"></select>
+        </div>
+
+        <!-- Escenario -->
+        <div class="col-md-3">
+          <label for="scenario">Escenario preflop</label>
+          <select id="scenario" class="form-select">
+            <option value="nadie_abrió">Nadie abrió (First In)</option>
+            <option value="overlimp">Overlimp / Limp tras limpers</option>
+            <option value="vsOpen">Enfrentando un Open Raise</option>
+            <option value="vs3bet">Enfrentando un 3bet</option>
+          </select>
+        </div>
+
+        <!-- Villano -->
+        <div class="col-md-3" id="villainPositionGroup" style="display: none;">
+          <label for="villainPosition">Posición del villano</label>
+          <select id="villainPosition" class="form-select"></select>
+          <p class="helper-text mt-1 mb-0">
+            Solo se usa en spots <strong>vs Open</strong> y <strong>vs 3bet</strong>.
+          </p>
+        </div>
+
+        <!-- Cartas -->
+        <div class="col-md-3">
+          <label>Cartas (ranks)</label>
+          <div class="d-flex gap-2 mb-2">
+            <select id="card1Rank" class="form-select"></select>
+            <select id="card2Rank" class="form-select"></select>
+          </div>
+          <div class="d-flex gap-2">
+            <label class="hand-type-pill" id="pillSuited">
+              <input type="radio" name="handType" value="s" />
+              Suited
+            </label>
+            <label class="hand-type-pill active" id="pillOffsuit">
+              <input type="radio" name="handType" value="o" checked />
+              Offsuit
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex justify-content-end">
+        <button id="btnCalculate" class="btn btn-main px-5">
+          Calcular acción
+        </button>
+      </div>
+
+      <p class="helper-text mt-3 mb-0">
+        El asistente lee el JSON de rangos (archivo
+        <code>ranges-nl5-9max.json</code>
+        o la versión editada que guardes desde el editor) y sugiere la acción según posición,
+        spot y mano.
+      </p>
+    </div>
+
+    <!-- Resultado -->
+    <section class="card-glass-soft p-4">
+      <div class="result-header">
+        <div>
+          <div class="result-title text-white">Resultado</div>
+          <div class="result-meta" id="resultMetaText">
+            Posición: <span id="resultPosition">–</span> · Mano:
+            <span id="resultHand">–</span> · Escenario:
+            <span id="resultScenario">–</span>
+          </div>
+        </div>
+        <span id="mainActionBadge" class="badge badge-fold">Fold</span>
+      </div>
+
+      <p id="resultExplanation" class="result-explanation mb-0">
+        Seleccioná una posición, un escenario y una mano, y después hacé clic en
+        <strong>Calcular acción</strong> para ver la recomendación.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    // Pequeño script solo para marcar el pill activo (no toca tu lógica de rangos)
+    const pillSuited = document.getElementById("pillSuited");
+    const pillOffsuit = document.getElementById("pillOffsuit");
+
+    pillSuited.addEventListener("click", () => {
+      pillSuited.classList.add("active");
+      pillOffsuit.classList.remove("active");
+    });
+
+    pillOffsuit.addEventListener("click", () => {
+      pillOffsuit.classList.add("active");
+      pillSuited.classList.remove("active");
+    });
+  </script>
+
+  <!-- Tu lógica principal -->
+  <script src="asistente.js"></script>
+</body>
+</html>
+
+
